@@ -3,15 +3,14 @@ using UnityEngine;
 
 public class CoinSpawner : MonoBehaviour
 {
-    [Header("Spawn Settings")]
-    [SerializeField] private Coin coinPrefab;
-    [SerializeField] private Transform[] spawnPoints;
-    [SerializeField] private float startDelay = 2f;
-    [SerializeField] private float repeatRate = 3f;
+    [SerializeField] private Coin _coinPrefab;
+    [SerializeField] private Transform[] _spawnPoints;
+    [SerializeField] private float _startDelay = 2f;
+    [SerializeField] private float _repeatRate = 3f;
 
     private void Start()
     {
-        if (coinPrefab != null && spawnPoints.Length > 0)
+        if (_coinPrefab != null && _spawnPoints.Length > 0)
         {
             StartCoroutine(SpawnRoutine());
         }
@@ -19,18 +18,21 @@ public class CoinSpawner : MonoBehaviour
 
     private IEnumerator SpawnRoutine()
     {
-        yield return new WaitForSeconds(startDelay);
+        WaitForSeconds startWait = new WaitForSeconds(_startDelay);
+        WaitForSeconds repeatWait = new WaitForSeconds(_repeatRate);
 
-        while (true)
+        yield return startWait;
+
+        while (enabled)
         {
             SpawnCoin();
-            yield return new WaitForSeconds(repeatRate);
+            yield return repeatWait;
         }
     }
 
     private void SpawnCoin()
     {
-        int index = Random.Range(0, spawnPoints.Length);
-        Instantiate(coinPrefab, spawnPoints[index].position, Quaternion.identity);
+        int index = Random.Range(0, _spawnPoints.Length);
+        Instantiate(_coinPrefab, _spawnPoints[index].position, Quaternion.identity);
     }
 }

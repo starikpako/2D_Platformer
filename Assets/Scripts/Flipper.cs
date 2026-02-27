@@ -2,18 +2,15 @@ using UnityEngine;
 
 public class Flipper : MonoBehaviour
 {
-    private readonly Vector3 facingRight = new Vector3(1, 1, 1);
-    private readonly Vector3 facingLeft = new Vector3(-1, 1, 1);
-
     public void CheckAndFlip(float direction)
     {
         if (direction > 0)
         {
-            transform.localScale = facingRight;
+            transform.rotation = Quaternion.Euler(0, 0, 0);
         }
         else if (direction < 0)
         {
-            transform.localScale = facingLeft;
+            transform.rotation = Quaternion.Euler(0, 180, 0);
         }
     }
 }

@@ -1,27 +1,33 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Flipper))]
 public class EnemyPatrol : MonoBehaviour
 {
-    [Header("Movement")]
-    [SerializeField] private float speed = 2f;
-    [SerializeField] private float stopDistance = 0.1f;
+    [SerializeField] private float _speed = 2f;
+    [SerializeField] private float _stopDistance = 0.1f;
 
-    [Header("Path Points")]
-    [SerializeField] private Transform pointA;
-    [SerializeField] private Transform pointB;
+    [SerializeField] private Transform _pointA;
+    [SerializeField] private Transform _pointB;
 
-    private Vector3 targetPosition;
+    private Vector3 _targetPosition;
+    private Flipper _flipper;
+
+    private void Awake()
+    {
+        _flipper = GetComponent<Flipper>();
+    }
 
     private void Start()
     {
-        targetPosition = pointA.position;
+        _targetPosition = _pointA.position;
+        UpdateDirection();
     }
 
     private void Update()
     {
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, _targetPosition, _speed * Time.deltaTime);
 
-        if (Vector2.Distance(transform.position, targetPosition) < stopDistance)
+        if (Vector2.Distance(transform.position, _targetPosition) < _stopDistance)
         {
             ChangeTarget();
         }
@@ -29,14 +35,13 @@ public class EnemyPatrol : MonoBehaviour
 
     private void ChangeTarget()
     {
-        targetPosition = targetPosition == pointA.position ? pointB.position : pointA.position;
-        Flip();
+        _targetPosition = _targetPosition == _pointA.position ? _pointB.position : _pointA.position;
+        UpdateDirection();
     }
 
-    private void Flip()
+    private void UpdateDirection()
     {
-        Vector3 localScale = transform.localScale;
-        localScale.x *= -1f;
-        transform.localScale = localScale;
+        float direction = _targetPosition.x - transform.position.x;
+        _flipper.CheckAndFlip(direction);
     }
 }

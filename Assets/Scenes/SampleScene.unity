@@ -615,10 +615,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 444537c62a7bf6e4082932c73c7c0f56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
-  speed: 2
-  stopDistance: 0.1
-  pointA: {fileID: 1167321758}
-  pointB: {fileID: 1706342670}
+  _speed: 2
+  _stopDistance: 0.1
+  _pointA: {fileID: 1167321758}
+  _pointB: {fileID: 1706342670}
 --- !u!212 &948777918
 SpriteRenderer:
   serializedVersion: 2
@@ -730,7 +730,7 @@ Transform:
   m_GameObject: {fileID: 1167321757}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.31, y: -1.63, z: 0}
+  m_LocalPosition: {x: 1.07, y: -0.87, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -811,12 +811,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77fda2938a8f32b47940475f90e49e0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinSpawner
-  coinPrefab: {fileID: 7395473065998431446, guid: f9081435e0428384a81ee4cc0d914cbf, type: 3}
-  spawnPoints:
+  _coinPrefab: {fileID: -2557027923434196176, guid: f9081435e0428384a81ee4cc0d914cbf, type: 3}
+  _spawnPoints:
   - {fileID: 1167321758}
-  - {fileID: 1706342670}
-  startDelay: 2
-  repeatRate: 3
+  _startDelay: 2
+  _repeatRate: 3
 --- !u!1 &1940491073
 GameObject:
   m_ObjectHideFlags: 0
@@ -830,9 +829,11 @@ GameObject:
   - component: {fileID: 1940491076}
   - component: {fileID: 1940491079}
   - component: {fileID: 1940491083}
-  - component: {fileID: 1940491082}
-  - component: {fileID: 1940491081}
   - component: {fileID: 1940491080}
+  - component: {fileID: 1940491087}
+  - component: {fileID: 1940491086}
+  - component: {fileID: 1940491085}
+  - component: {fileID: 1940491084}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -935,7 +936,7 @@ Transform:
   m_GameObject: {fileID: 1940491073}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.15, y: 0.36, z: 0}
+  m_LocalPosition: {x: 4.91, y: 0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1000,37 +1001,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87c41b759a6d7d448bff4e9b831b5f09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collector
---- !u!114 &1940491081
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1940491073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58ae7d330e498774cab76bbddfecb43e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 8
-  jumpForce: 12
-  groundCheck: {fileID: 578604840}
-  checkRadius: 0.3
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
---- !u!114 &1940491082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1940491073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54b5c033de9f6bb4d91ae2b78922b29f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputService
 --- !u!114 &1940491083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,6 +1013,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeb4028fd2b512444be9f3d9b50c4efd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flipper
+--- !u!114 &1940491084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58ae7d330e498774cab76bbddfecb43e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+--- !u!114 &1940491085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23667ef5ceb2747adfb9740a858f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundChecker
+  _groundCheck: {fileID: 578604840}
+  _checkRadius: 0.3
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &1940491086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e0efc4aafa3d34a87132653d85c283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMover
+  _moveSpeed: 8
+  _jumpForce: 12
+--- !u!114 &1940491087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54b5c033de9f6bb4d91ae2b78922b29f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputService
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

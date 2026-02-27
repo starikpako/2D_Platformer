@@ -3,15 +3,17 @@ using UnityEngine;
 
 public class InputService : MonoBehaviour
 {
-    public float HorizontalInput { get; private set; }
+    private const string HorizontalAxis = "Horizontal";
+    private const KeyCode JumpKey = KeyCode.Space;
 
+    public float HorizontalInput { get; private set; }
     public event Action OnJumpPressed;
 
     private void Update()
     {
-        HorizontalInput = Input.GetAxisRaw("Horizontal");
+        HorizontalInput = Input.GetAxisRaw(HorizontalAxis);
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(JumpKey))
         {
             OnJumpPressed?.Invoke();
         }
