@@ -1,45 +1,59 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(InputService), typeof(Flipper))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
-    public float moveSpeed = 8f;
-    public float jumpForce = 12f;
+    [SerializeField] private float moveSpeed = 8f;
+    [SerializeField] private float jumpForce = 12f;
 
     [Header("Ground Check Settings")]
-    public Transform groundCheck;
-    public float checkRadius = 0.3f;
-    public LayerMask groundLayer;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private float checkRadius = 0.3f;
+    [SerializeField] private LayerMask groundLayer;
 
-    private Rigidbody2D rb;
-    private float moveInput;
+    private Rigidbody2D rigidBody2D;
+    private InputService inputService;
+    private Flipper flipper;
     private bool isGrounded;
-
-    private readonly Vector3 facingRight = new(1, 1, 1);
-    private readonly Vector3 facingLeft = new(-1, 1, 1);
 
     private void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        rigidBody2D = GetComponent<Rigidbody2D>();
+        inputService = GetComponent<InputService>();
+        flipper = GetComponent<Flipper>();
+
+        inputService.OnJumpPressed += Jump;
+    }
+
+    private void OnDestroy()
+    {
+        if (inputService != null)
+        {
+            inputService.OnJumpPressed -= Jump;
+        }
     }
 
     private void Update()
     {
-        moveInput = Input.GetAxisRaw("Horizontal");
-
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer);
-
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
-        {
-            rb.linearVelocity = new(rb.linearVelocity.x, jumpForce);
-        }
     }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new(moveInput * moveSpeed, rb.linearVelocity.y);
+        float moveInput = inputService.HorizontalInput;
 
-        if (moveInput > 0) transform.localScale = facingRight;
-        else if (moveInput < 0) transform.localScale = facingLeft;
+        rigidBody2D.linearVelocity = new Vector2(moveInput * moveSpeed, rigidBody2D.linearVelocity.y);
+
+        // ������ ��������
+        flipper.CheckAndFlip(moveInput);
+    }
+
+    private void Jump()
+    {
+        if (isGrounded)
+        {
+            rigidBody2D.linearVelocity = new Vector2(rigidBody2D.linearVelocity.x, jumpForce);
+        }
     }
 }

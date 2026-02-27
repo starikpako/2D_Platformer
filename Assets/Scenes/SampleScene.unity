@@ -522,6 +522,7 @@ GameObject:
   - component: {fileID: 948777917}
   - component: {fileID: 948777916}
   - component: {fileID: 948777915}
+  - component: {fileID: 948777920}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -692,6 +693,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &948777920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948777914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb4028fd2b512444be9f3d9b50c4efd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flipper
 --- !u!1 &1167321757
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,7 +811,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77fda2938a8f32b47940475f90e49e0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinSpawner
-  coinPrefab: {fileID: 3304178441709605509, guid: f9081435e0428384a81ee4cc0d914cbf, type: 3}
+  coinPrefab: {fileID: 7395473065998431446, guid: f9081435e0428384a81ee4cc0d914cbf, type: 3}
   spawnPoints:
   - {fileID: 1167321758}
   - {fileID: 1706342670}
@@ -815,8 +828,11 @@ GameObject:
   - component: {fileID: 1940491078}
   - component: {fileID: 1940491077}
   - component: {fileID: 1940491076}
-  - component: {fileID: 1940491074}
   - component: {fileID: 1940491079}
+  - component: {fileID: 1940491083}
+  - component: {fileID: 1940491082}
+  - component: {fileID: 1940491081}
+  - component: {fileID: 1940491080}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -824,25 +840,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1940491074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1940491073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58ae7d330e498774cab76bbddfecb43e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 8
-  jumpForce: 12
-  groundCheck: {fileID: 578604840}
-  checkRadius: 0.5
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!50 &1940491076
 Rigidbody2D:
   serializedVersion: 5
@@ -991,6 +988,61 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.5811903, y: 2.4804583}
   m_EdgeRadius: 0
+--- !u!114 &1940491080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87c41b759a6d7d448bff4e9b831b5f09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Collector
+--- !u!114 &1940491081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58ae7d330e498774cab76bbddfecb43e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 8
+  jumpForce: 12
+  groundCheck: {fileID: 578604840}
+  checkRadius: 0.3
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &1940491082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54b5c033de9f6bb4d91ae2b78922b29f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputService
+--- !u!114 &1940491083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb4028fd2b512444be9f3d9b50c4efd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flipper
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

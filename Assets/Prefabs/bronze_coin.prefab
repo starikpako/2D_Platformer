@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2797030982698062550}
   - component: {fileID: 9096684333509443980}
-  - component: {fileID: 251255362633597206}
+  - component: {fileID: 7395473065998431446}
   - component: {fileID: -2010272480673015494}
   m_Layer: 0
   m_Name: bronze_coin
@@ -93,7 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &251255362633597206
+--- !u!114 &7395473065998431446
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -105,7 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1957289f4da56c5459a79a0538e8e66a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
-  playerTag: Player
 --- !u!58 &-2010272480673015494
 CircleCollider2D:
   m_ObjectHideFlags: 0
