@@ -42,6 +42,7 @@ public class EnemyPatrol : MonoBehaviour
     private void UpdateDirection()
     {
         float direction = _targetPosition.x - transform.position.x;
-        _flipper.CheckAndFlip(direction);
+
+        _flipper.Rotate(direction);
     }
 }

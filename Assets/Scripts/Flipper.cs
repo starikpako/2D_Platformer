@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Flipper : MonoBehaviour
 {
-    public void CheckAndFlip(float direction)
+    public void Rotate(float direction)
     {
         if (direction > 0)
         {

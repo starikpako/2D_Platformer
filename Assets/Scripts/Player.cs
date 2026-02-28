@@ -19,12 +19,12 @@ public class Player : MonoBehaviour
 
     private void OnEnable()
     {
-        _inputService.OnJumpPressed += TryJump;
+        _inputService.JumpPressed += TryJump;
     }
 
     private void OnDisable()
     {
-        _inputService.OnJumpPressed -= TryJump;
+        _inputService.JumpPressed -= TryJump;
     }
 
     private void FixedUpdate()
@@ -32,7 +32,8 @@ public class Player : MonoBehaviour
         float moveInput = _inputService.HorizontalInput;
 
         _playerMover.Move(moveInput);
-        _flipper.CheckAndFlip(moveInput);
+
+        _flipper.Rotate(moveInput);
     }
 
     private void TryJump()
