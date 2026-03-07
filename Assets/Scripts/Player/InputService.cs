@@ -4,9 +4,9 @@ using UnityEngine;
 public class InputService : MonoBehaviour
 {
     private const string HorizontalAxis = "Horizontal";
-    private const KeyCode JumpKey = KeyCode.Space;
-    private const KeyCode AttackKey = KeyCode.F;
-    private const int LeftMouseButton = 0;
+    private const int PrimaryActionIndex = 0;
+    private const KeyCode JumpButton = KeyCode.Space;
+    private const KeyCode AttackButton = KeyCode.F;
 
     public event Action JumpPressed;
     public event Action AttackPressed;
@@ -17,14 +17,10 @@ public class InputService : MonoBehaviour
     {
         HorizontalInput = Input.GetAxisRaw(HorizontalAxis);
 
-        if (Input.GetKeyDown(JumpKey))
-        {
+        if (Input.GetKeyDown(JumpButton))
             JumpPressed?.Invoke();
-        }
 
-        if (Input.GetKeyDown(AttackKey) || Input.GetMouseButtonDown(LeftMouseButton))
-        {
+        if (Input.GetKeyDown(AttackButton) || Input.GetMouseButtonDown(PrimaryActionIndex))
             AttackPressed?.Invoke();
-        }
     }
 }

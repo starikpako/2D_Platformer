@@ -1,46 +1,62 @@
 using UnityEngine;
 
-[RequireComponent(typeof(InputService), typeof(PlayerMover))]
-[RequireComponent(typeof(Flipper), typeof(GroundChecker))]
+[RequireComponent(typeof(InputService), typeof(PlayerMover), typeof(GroundChecker))]
 public class Player : MonoBehaviour
 {
-    private InputService _inputService;
-    private PlayerMover _playerMover;
-    private Flipper _flipper;
-    private GroundChecker _groundChecker;
+    private InputService _input;
+    private PlayerMover _mover;
+    private GroundChecker _ground;
+
+    private bool _isFacingRight = true;
 
     private void Awake()
     {
-        _inputService = GetComponent<InputService>();
-        _playerMover = GetComponent<PlayerMover>();
-        _flipper = GetComponent<Flipper>();
-        _groundChecker = GetComponent<GroundChecker>();
+        _input = GetComponent<InputService>();
+        _mover = GetComponent<PlayerMover>();
+        _ground = GetComponent<GroundChecker>();
     }
 
     private void OnEnable()
     {
-        _inputService.JumpPressed += TryJump;
+        if (_input != null)
+            _input.JumpPressed += OnJump;
     }
 
     private void OnDisable()
     {
-        _inputService.JumpPressed -= TryJump;
+        if (_input != null)
+            _input.JumpPressed -= OnJump;
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        float moveInput = _inputService.HorizontalInput;
+        float horizontalDirection = _input.HorizontalInput;
 
-        _playerMover.Move(moveInput);
+        _mover.Move(horizontalDirection);
 
-        _flipper.Rotate(moveInput);
-    }
-
-    private void TryJump()
-    {
-        if (_groundChecker.IsGrounded())
+        if (horizontalDirection != 0)
         {
-            _playerMover.Jump();
+            CheckFlip(horizontalDirection);
+        }
+    }
+
+    private void OnJump()
+    {
+        if (_ground != null && _ground.IsGrounded)
+        {
+            _mover.Jump();
+        }
+    }
+
+    private void CheckFlip(float direction)
+    {
+        if ((direction > 0 && !_isFacingRight) || (direction < 0 && _isFacingRight))
+        {
+            _isFacingRight = !_isFacingRight;
+
+            Vector3 localScale = transform.localScale;
+            localScale.x *= -1;
+            transform.localScale = localScale;
         }
     }
 }
