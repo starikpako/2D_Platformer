@@ -35,14 +35,24 @@ public class Enemy : MonoBehaviour
         MoveTo(target);
 
         if (_patrol.HasReachedPoint(transform.position))
+        {
             _patrol.UpdateNextPoint();
+        }
     }
 
     private void ChaseAndAttack()
     {
-        float distance = Vector2.Distance(transform.position, _vision.Target.position);
+        if (_vision.Target == null)
+        {
+            return;
+        }
 
-        if (distance <= _attacker.AttackRadius)
+        Vector2 offset = (Vector2)_vision.Target.position - (Vector2)transform.position;
+
+        float sqrDistance = offset.sqrMagnitude;
+        float sqrAttackRadius = _attacker.AttackRadius * _attacker.AttackRadius;
+
+        if (sqrDistance <= sqrAttackRadius)
         {
             _mover.Move(Vector2.zero);
             _attacker.Attack();
@@ -56,8 +66,8 @@ public class Enemy : MonoBehaviour
     private void MoveTo(Vector2 targetPosition)
     {
         Vector2 direction = (targetPosition - (Vector2)transform.position).normalized;
-        _mover.Move(direction);
 
-        _flipper.Flip(direction.x);
+        _mover.Move(direction);
+        _flipper.SetDirection(direction.x);
     }
 }

@@ -1,16 +1,24 @@
 using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer))]
 public class Flipper : MonoBehaviour
 {
-    public void Rotate(float direction)
+    private SpriteRenderer _spriteRenderer;
+
+    private void Awake()
+    {
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    public void SetDirection(float direction)
     {
         if (direction > 0)
         {
-            transform.rotation = Quaternion.Euler(0, 0, 0);
+            _spriteRenderer.flipX = false;
         }
         else if (direction < 0)
         {
-            transform.rotation = Quaternion.Euler(0, 180, 0);
+            _spriteRenderer.flipX = true;
         }
     }
 }

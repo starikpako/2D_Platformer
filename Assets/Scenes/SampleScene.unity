@@ -923,7 +923,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e4792c25acf506489dfdba72fb1a612, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 100
+  _current: 0
+  _max: 0
 --- !u!114 &948777926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -960,7 +961,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 948777914}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3d9efe31755fc8438e12b43f673e9c6, type: 3}
+  m_Script: {fileID: 11500000, guid: 0b50e0e13105853498cde462e44ac201, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flipper
 --- !u!1 &1025153522
@@ -1106,6 +1107,8 @@ GameObject:
   - component: {fileID: 1940491084}
   - component: {fileID: 1940491091}
   - component: {fileID: 1940491089}
+  - component: {fileID: 1940491092}
+  - component: {fileID: 1940491093}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -1298,11 +1301,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f23667ef5ceb2747adfb9740a858f22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundChecker
-  _checkPoint: {fileID: 578604840}
-  _checkRadius: 0.3
   _groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  _checkRadius: 0.3
+  _checkInterval: 0.1
 --- !u!114 &1940491086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1359,7 +1362,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e4792c25acf506489dfdba72fb1a612, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 100
+  _current: 0
+  _max: 100
+--- !u!114 &1940491092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b50e0e13105853498cde462e44ac201, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flipper
+--- !u!114 &1940491093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940491073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6364bd650e5f484b8052a3cbdacafaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destroyer
 --- !u!1001 &5523687052085634833
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -3,48 +3,28 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth = 100f;
-    private float _currentHealth;
+    [SerializeField] private float _current;
+    [SerializeField] private float _max;
 
-    private const float MinHealth = 0f;
-
-    public event Action Died;
-    public event Action<float> Changed;
-
-    private void Awake()
-    {
-        _currentHealth = _maxHealth;
-    }
+    public event Action Depleted;
 
     public void TakeDamage(float damage)
     {
-        if (damage < 0) return;
+        _current -= damage;
 
-        _currentHealth -= damage;
-        _currentHealth = Mathf.Clamp(_currentHealth, MinHealth, _maxHealth);
-
-        Changed?.Invoke(_currentHealth);
-
-        if (_currentHealth <= MinHealth)
+        if (_current <= 0)
         {
-            Die();
+            _current = 0;
+            Depleted?.Invoke();
         }
     }
-
     public void Heal(float amount)
     {
-        if (amount < 0) return;
+        _current += amount;
 
-        _currentHealth += amount;
-        _currentHealth = Mathf.Clamp(_currentHealth, MinHealth, _maxHealth);
-
-        Changed?.Invoke(_currentHealth);
-        Debug.Log($"{gameObject.name} healed. Current Health: {_currentHealth}");
-    }
-
-    private void Die()
-    {
-        Died?.Invoke();
-        gameObject.SetActive(false);
+        if (_current > _max)
+        {
+            _current = _max;
+        }
     }
 }

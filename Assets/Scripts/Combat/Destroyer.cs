@@ -12,12 +12,12 @@ public class Destroyer : MonoBehaviour
 
     private void OnEnable()
     {
-        _health.Died += Die;
+        _health.Depleted += Die;
     }
 
     private void OnDisable()
     {
-        _health.Died -= Die;
+        _health.Depleted -= Die; 
     }
 
     private void Die()

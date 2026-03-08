@@ -13,21 +13,23 @@ public class Spawner : MonoBehaviour
 
     private IEnumerator SpawnRoutine()
     {
-        yield return new WaitForSeconds(_spawnDelay);
+        var wait = new WaitForSeconds(_spawnDelay);
 
         while (true)
         {
-            Item newItem = Instantiate(_prefab, transform.position, Quaternion.identity);
-
-            newItem.Collected += OnItemCollected;
-
-            yield return new WaitForSeconds(_spawnDelay);
+            Spawn();
+            yield return wait;
         }
+    }
+
+    private void Spawn()
+    {
+        Item item = Instantiate(_prefab, transform.position, Quaternion.identity);
+        item.Collected += OnItemCollected;
     }
 
     private void OnItemCollected(Item item)
     {
         item.Collected -= OnItemCollected;
-        Destroy(item.gameObject);
     }
 }

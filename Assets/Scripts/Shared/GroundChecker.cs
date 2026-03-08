@@ -1,15 +1,29 @@
+using System.Collections;
 using UnityEngine;
 
 public class GroundChecker : MonoBehaviour
 {
-    [SerializeField] private Transform _checkPoint;
-    [SerializeField] private float _checkRadius = 0.2f;
     [SerializeField] private LayerMask _groundLayer;
+    [SerializeField] private float _checkRadius = 0.2f;
+    [SerializeField] private float _checkInterval = 0.1f;
 
-    public bool IsGrounded { get; private set; }
+    private bool _isGrounded;
 
-    private void Update()
+    public bool IsGrounded => _isGrounded;
+
+    private void Start()
     {
-        IsGrounded = Physics2D.OverlapCircle(_checkPoint.position, _checkRadius, _groundLayer);
+        StartCoroutine(CheckGroundRoutine());
+    }
+
+    private IEnumerator CheckGroundRoutine()
+    {
+        var wait = new WaitForSeconds(_checkInterval);
+
+        while (true)
+        {
+            _isGrounded = Physics2D.OverlapCircle(transform.position, _checkRadius, _groundLayer);
+            yield return wait;
+        }
     }
 }
